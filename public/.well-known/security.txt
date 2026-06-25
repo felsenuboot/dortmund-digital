@@ -1,0 +1,6 @@
+# Security contact for Digital.Herdecke — see RFC 9116.
+# Renew `Expires` before the date below (yearly), and set `Canonical` to the
+# real production URL once the domain is fixed.
+Contact: mailto:ich@felixschramm.eu
+Expires: 2027-06-25T00:00:00.000Z
+Preferred-Languages: de, en

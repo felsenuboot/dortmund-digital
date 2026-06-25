@@ -1,17 +1,17 @@
 import { runWasteReminders } from '@/lib/waste-reminders';
-import { config } from '@/lib/config';
+import { isAuthorizedCron } from '@/lib/cron-auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
-/** Evening cron (see vercel.json) — emails reminders for next-day collections. */
+/**
+ * Evening cron — emails reminders for next-day collections. Authorised with
+ * `CRON_SECRET` (fail-closed in production — see `lib/cron-auth`).
+ */
 export async function GET(req: Request) {
-  if (config.cronSecret) {
-    const auth = req.headers.get('authorization');
-    if (auth !== `Bearer ${config.cronSecret}`) {
-      return new Response('Unauthorized', { status: 401 });
-    }
+  if (!isAuthorizedCron(req)) {
+    return new Response('Unauthorized', { status: 401 });
   }
   try {
     const result = await runWasteReminders();
@@ -19,6 +19,7 @@ export async function GET(req: Request) {
     return Response.json({ ok: true, ...result });
   } catch (err) {
     console.error('[cron] waste failed:', (err as Error).message);
-    return Response.json({ ok: false, error: (err as Error).message }, { status: 500 });
+    // Don't echo internal error detail to the caller.
+    return Response.json({ ok: false }, { status: 500 });
   }
 }

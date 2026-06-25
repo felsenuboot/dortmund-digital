@@ -4,6 +4,7 @@ import { getStore } from '@/lib/store';
 import { sendEmail } from '@/lib/email';
 import { renderConfirmEmail } from '@/lib/render-email';
 import { config } from '@/lib/config';
+import { isSameOriginJson } from '@/lib/http-guards';
 
 export const runtime = 'nodejs';
 
@@ -30,6 +31,9 @@ function parseKeywords(raw: string): string[] {
 export async function POST(req: Request) {
   if (!config.subscriptionsEnabled) {
     return NextResponse.json({ error: 'E-Mail-Benachrichtigungen sind derzeit deaktiviert.' }, { status: 503 });
+  }
+  if (!isSameOriginJson(req)) {
+    return NextResponse.json({ error: 'Ungültige Anfrage.' }, { status: 403 });
   }
   let json: unknown;
   try {
