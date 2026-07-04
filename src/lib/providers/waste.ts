@@ -1,14 +1,15 @@
 /**
  * Waste-collection provider (the "Müll-Wecker").
  *
- * The AHE/atino client is the first adapter, selected by `city.sources.waste.kind`.
  * Germany has dozens of incompatible municipal waste backends — each becomes an
- * adapter behind this interface. Relative imports for tsx/cron resolvability.
+ * adapter behind this interface, selected by `city.sources.waste.kind`. Relative
+ * imports for tsx/cron resolvability.
  */
 import { city } from '../../config/city';
 import * as ahe from '../sources/waste-ahe';
+import * as edg from '../sources/waste-edg';
 import { wasteInfo } from '../sources/waste';
-import type { Pickup, WasteResult } from '../sources/waste-ahe';
+import type { Pickup, WasteResult } from '../sources/waste-types';
 
 export type { Pickup, WasteResult };
 
@@ -24,11 +25,24 @@ const aheProvider: WasteProvider = {
   getPickups: ahe.getWastePickups,
 };
 
+/** Adapter: EDG Dortmund (Athos/com.athos servlet backend), in src/lib/sources/waste-edg.ts. */
+const edgProvider: WasteProvider = {
+  info: wasteInfo,
+  getPickups: edg.getWastePickups,
+};
+
 export function getWasteProvider(): WasteProvider {
-  switch (city.sources.waste.kind) {
+  const waste = city.sources.waste;
+  switch (waste.kind) {
     case 'ahe':
       return aheProvider;
-    default:
-      throw new Error(`Unknown waste provider kind: ${city.sources.waste.kind}`);
+    case 'edg':
+      return edgProvider;
+    default: {
+      // Exhaustiveness check: a new `kind` added to CityConfig without a matching
+      // provider here fails the build instead of throwing at runtime.
+      const exhaustive: never = waste;
+      throw new Error(`Unknown waste provider kind: ${JSON.stringify(exhaustive)}`);
+    }
   }
 }

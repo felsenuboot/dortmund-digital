@@ -29,9 +29,14 @@ export default async function MuellPage() {
         </div>
         <p className="hint" style={{ marginTop: 14 }}>
           Datenquelle: <a href={waste.info.providerUrl} target="_blank" rel="noreferrer">{waste.info.provider}</a> ·{' '}
-          <a href={waste.info.calendarUrl} target="_blank" rel="noreferrer">offizieller Abfuhrkalender der Stadt {city.name}</a> (mit iCal-Export) ·{' '}
-          <a href={waste.info.pdfUrl} target="_blank" rel="noreferrer">Jahres-PDF</a>. Ohne Gewähr — maßgeblich sind
-          die offiziellen Angaben.
+          <a href={waste.info.calendarUrl} target="_blank" rel="noreferrer">offizieller Abfuhrkalender der Stadt {city.name}</a> (mit iCal-Export)
+          {waste.info.pdfUrl && (
+            <>
+              {' '}
+              · <a href={waste.info.pdfUrl} target="_blank" rel="noreferrer">Jahres-PDF</a>
+            </>
+          )}
+          . Ohne Gewähr — maßgeblich sind die offiziellen Angaben.
         </p>
       </section>
     </>

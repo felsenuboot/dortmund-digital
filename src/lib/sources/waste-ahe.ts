@@ -13,27 +13,13 @@
  * Herdecke is entirely PLZ 58313.
  */
 import { city, sourceUserAgent } from '../../config/city';
+import type { Pickup, WasteResult } from './waste-types';
 
 const BASE = 'https://ahe.atino.net';
 // The AHE adapter resolves dates for a single PLZ (Herdecke is entirely 58313);
 // a city spanning multiple postal codes would need this threaded per address.
 const PLZ = city.postalCodes[0];
 const UA = sourceUserAgent;
-
-export interface Pickup {
-  /** Waste type, e.g. "Restabfall", "Bioabfall", "Papier", "Gelber Sack". */
-  type: string;
-  /** ISO date (YYYY-MM-DD). */
-  date: string;
-}
-
-export interface WasteResult {
-  street: string;
-  pickups: Pickup[];
-  /** Set when the street was ambiguous/not found — candidates to choose from. */
-  suggestions?: string[];
-  error?: string;
-}
 
 interface Session {
   cookie: string;

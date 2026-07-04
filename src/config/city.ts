@@ -13,6 +13,14 @@ export interface FlagStripes {
   stripes: string[];
 }
 
+export interface WasteLinks {
+  provider: string;
+  calendarUrl: string;
+  /** Year-PDF export, if the provider has one — `''` otherwise. */
+  pdfUrl: string;
+  providerUrl: string;
+}
+
 export interface CityConfig {
   // ── Identity & branding ──
   slug: string;
@@ -63,11 +71,12 @@ export interface CityConfig {
       distanceKm: number;
     };
     air: { enabled: boolean; stationId: string };
-    waste: {
-      enabled: boolean;
-      kind: 'ahe';
-      links: { provider: string; calendarUrl: string; pdfUrl: string; providerUrl: string };
-    };
+    /** Waste-collection ("Müll-Wecker") backend — one adapter per `kind`, see
+     *  `src/lib/providers/waste.ts`. `pdfUrl` may be `''` if the provider has
+     *  no year-PDF export; renderers must not assume it's non-empty. */
+    waste:
+      | { enabled: boolean; kind: 'ahe'; links: WasteLinks }
+      | { enabled: boolean; kind: 'edg'; links: WasteLinks };
     /** School directory — state-scoped via `state.code`. */
     schools: { enabled: boolean; kind: 'nrw' };
     /** School holidays — state-scoped via `state.code`. */
@@ -139,15 +148,15 @@ export const dortmund: CityConfig = {
     // than the closer traffic station Brackeler Straße (DENW136, id 1180).
     air: { enabled: true, stationId: '1063' },
     waste: {
-      // Dortmund household waste is EDG (not AHE) — this codebase only ships an
-      // AHE adapter, so the feature is OFF until an EDG source exists. EDG does
-      // offer a per-address ICS/webcal export, so an adapter is feasible.
-      enabled: false,
-      kind: 'ahe',
+      // Dortmund household waste is EDG (not AHE) — ENABLED via the EDG adapter
+      // (src/lib/sources/waste-edg.ts), which drives EDG's stateful Athos wizard
+      // per-address and reads the resulting per-address ICS/webcal export.
+      enabled: true,
+      kind: 'edg',
       links: {
         provider: 'EDG Entsorgung Dortmund GmbH',
         calendarUrl: 'https://www.edg.de/abfallkalender',
-        pdfUrl: 'https://www.edg.de/abfallkalender-abonnieren',
+        pdfUrl: '',
         providerUrl: 'https://www.edg.de/',
       },
     },
