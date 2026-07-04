@@ -1,5 +1,6 @@
 import { runWasteReminders } from '@/lib/waste-reminders';
 import { isAuthorizedCron } from '@/lib/cron-auth';
+import { city } from '@/config/city';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,6 +11,9 @@ export const maxDuration = 300;
  * `CRON_SECRET` (fail-closed in production — see `lib/cron-auth`).
  */
 export async function GET(req: Request) {
+  if (!city.sources.waste.enabled) {
+    return Response.json({ error: `Diese Funktion ist für ${city.name} nicht verfügbar.` }, { status: 404 });
+  }
   if (!isAuthorizedCron(req)) {
     return new Response('Unauthorized', { status: 401 });
   }

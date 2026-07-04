@@ -1,9 +1,10 @@
 import { getSchoolProvider, type School } from '@/lib/providers/schools';
 import { getT } from '@/lib/i18n-server';
 import { FlagStack } from '../components/FlagStack';
+import { city } from '@/config/city';
 
 export const revalidate = 86400;
-export const metadata = { title: 'Schulen & Ferien — Digital.Herdecke' };
+export const metadata = { title: 'Schulen & Ferien — Digital.Dortmund' };
 
 function dmy(iso: string): string {
   const [y, m, d] = iso.split('-');
@@ -30,7 +31,7 @@ export default async function SchulenPage() {
       <section className="hero" style={{ paddingBottom: 0 }}>
         <FlagStack />
         <h1 style={{ fontSize: 26 }}>{t('Schulen & Ferien')}</h1>
-        <p className="lead">{t('Alle Schulen in Herdecke und die kommenden Schulferien in Nordrhein-Westfalen.')}</p>
+        <p className="lead">{t('Alle Schulen in Dortmund und die kommenden Schulferien in Nordrhein-Westfalen.')}</p>
       </section>
 
       <section className="section">
@@ -52,7 +53,7 @@ export default async function SchulenPage() {
       </section>
 
       <section className="section">
-        <h2>{t('Schulen in Herdecke')} {schools.length > 0 && <span className="hint">({schools.length})</span>}</h2>
+        <h2>{t('Schulen in Dortmund')} {schools.length > 0 && <span className="hint">({schools.length})</span>}</h2>
         {groups.length === 0 ? (
           <p className="hint">Schuldaten zurzeit nicht verfügbar.</p>
         ) : (
@@ -64,7 +65,7 @@ export default async function SchulenPage() {
                   <div key={s.name} className="school">
                     <div className="school-name">{s.name}</div>
                     <div className="school-meta">
-                      {s.street}, {s.plz} Herdecke
+                      {s.street}, {s.plz} {city.name}
                     </div>
                     <div className="school-links">
                       {s.phone && <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>}

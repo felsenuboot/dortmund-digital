@@ -1,5 +1,5 @@
 /**
- * Waste collection (Abfuhrkalender) for Herdecke.
+ * Waste collection (Abfuhrkalender) for Dortmund.
  *
  * The Ennepe-Ruhr waste authority AHE and the city both publish the calendar,
  * including a per-street iCal export — but only behind a dynamic AJAX form, so

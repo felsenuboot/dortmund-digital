@@ -167,7 +167,7 @@ export function MuellForm() {
             <TextInput
               id="strasse"
               name="strasse"
-              label={t('Straße in Herdecke')}
+              label={t('Straße in Dortmund')}
               placeholder="z. B. Hauptstraße"
               required
               value={strasse}

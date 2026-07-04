@@ -6,6 +6,7 @@ import { renderWasteConfirmEmail } from '@/lib/render-email';
 import { getWasteProvider } from '@/lib/providers/waste';
 import { config } from '@/lib/config';
 import { isSameOriginJson } from '@/lib/http-guards';
+import { city } from '@/config/city';
 
 export const runtime = 'nodejs';
 
@@ -16,6 +17,9 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  if (!city.sources.waste.enabled) {
+    return NextResponse.json({ error: `Diese Funktion ist für ${city.name} nicht verfügbar.` }, { status: 404 });
+  }
   if (!config.subscriptionsEnabled) {
     return NextResponse.json({ error: 'E-Mail-Benachrichtigungen sind derzeit deaktiviert.' }, { status: 503 });
   }

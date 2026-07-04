@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider locale={locale}>
           <header className="site-header">
             <div className="container">
-              <Link href="/" className="brand" aria-label={t('Herdecke — Startseite')}>
+              <Link href="/" className="brand" aria-label={t('Dortmund — Startseite')}>
                 <StripeFlag className="brand-flag" stripes={city.flag.stripes} />
                 <span>
                   {city.wordmark.prefix}
@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <footer className="site-footer">
             <div className="container">
               <span className="footer-brand">{wordmarkText}</span>
-              <span>{t('Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Herdecke.')}</span>
+              <span>{t('Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Dortmund.')}</span>
               <Link href="/datenschutz">{t('Datenschutz')}</Link>
               <Link href="/impressum">{t('Impressum')}</Link>
               <a href={city.repoUrl} target="_blank" rel="noreferrer">

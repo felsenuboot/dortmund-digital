@@ -1,5 +1,5 @@
 /* ============================================================================
-   Digital.Herdecke — global styles, built on the KERN design system
+   Digital.Dortmund — global styles, built on the KERN design system
    (@publicplan/kern-react-kit + @kern-ux/native, EUPL-1.2 · https://gitlab.opencode.de/kern-ux/pattern-library).
 
    Colours, type and theming come from KERN tokens. This sheet bridges the app's
@@ -62,7 +62,7 @@ a { color: var(--accent); }
   min-height: var(--header-h);
 }
 
-/* Brand: Herdecke flag emblem + wordmark */
+/* Brand: Dortmund flag emblem + wordmark */
 .site-header .brand {
   display: inline-flex;
   align-items: center;

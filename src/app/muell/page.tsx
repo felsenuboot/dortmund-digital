@@ -1,12 +1,14 @@
+import { notFound } from 'next/navigation';
 import { MuellForm } from '../components/MuellForm';
 import { getWasteProvider } from '@/lib/providers/waste';
 import { city } from '@/config/city';
 import { getT } from '@/lib/i18n-server';
 import { FlagStack } from '../components/FlagStack';
 
-export const metadata = { title: 'Müll-Wecker — Digital.Herdecke' };
+export const metadata = { title: 'Müll-Wecker — Digital.Dortmund' };
 
 export default async function MuellPage() {
+  if (!city.sources.waste.enabled) notFound();
   const { t } = await getT();
   const waste = getWasteProvider();
   return (

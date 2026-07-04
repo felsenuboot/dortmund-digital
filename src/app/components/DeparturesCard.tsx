@@ -58,7 +58,7 @@ export function DeparturesCard() {
     };
   }, [stop.id]);
 
-  const stopName = (board?.stop || stop.name).replace(/^Herdecke,\s*/, '');
+  const stopName = (board?.stop || stop.name).replace(/^Dortmund,\s*/, '');
 
   return (
     <div className="data-card">

@@ -3,7 +3,7 @@ import { city } from '@/config/city';
 
 // Generates the browser-tab favicon as a PNG (broadly supported, unlike an
 // SVG favicon which some browsers — e.g. Safari — refuse to show in the tab):
-// a red rounded square with a white "H" for Herdecke.
+// a red rounded square with a white "D" for Dortmund.
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 

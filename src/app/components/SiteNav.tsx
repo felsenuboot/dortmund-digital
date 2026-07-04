@@ -5,14 +5,19 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useT, LocaleSwitcher } from './i18n';
 import { ThemeToggle } from './ThemeToggle';
+import { city } from '@/config/city';
 
 const ITEMS = [
   { href: '/', label: 'Start' },
-  { href: '/abfahrten', label: 'Abfahrten' },
-  { href: '/muell', label: 'Müll' },
-  { href: '/schulen', label: 'Schulen' },
-  { href: '/sitzungen', label: 'Sitzungen' },
+  { href: '/abfahrten', label: 'Abfahrten', feature: 'transit' },
+  { href: '/muell', label: 'Müll', feature: 'waste' },
+  { href: '/schulen', label: 'Schulen', feature: 'schools' },
+  { href: '/sitzungen', label: 'Sitzungen', feature: 'council' },
 ] as const;
+
+// Only show items whose source is enabled for this city (e.g. Dortmund ships
+// with `waste` off — see `src/config/city.ts`).
+const NAV_ITEMS = ITEMS.filter((item) => !('feature' in item) || city.sources[item.feature].enabled);
 
 function isActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
@@ -116,7 +121,7 @@ export function SiteNav() {
 
       <div id="site-menu" ref={menuRef} className={`site-menu${open ? ' is-open' : ''}`}>
         <nav ref={navRef} className="site-nav" aria-label={t('Hauptnavigation')}>
-          {ITEMS.map(({ href, label }) => {
+          {NAV_ITEMS.map(({ href, label }) => {
             const active = isActive(pathname, href);
             return (
               <Link

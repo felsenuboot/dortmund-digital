@@ -30,7 +30,7 @@ function hm(iso: string): string {
 
 export function AbfahrtenBoard({ stops }: { stops: Stop[] }) {
   const { t } = useT();
-  // Prefer the main station (Herdecke Bf) as the default; fall back to the first
+  // Prefer the main station (Dortmund Hbf) as the default; fall back to the first
   // stop only if it isn't in the list.
   const [stopId, setStopId] = useState(
     () =>
@@ -84,7 +84,7 @@ export function AbfahrtenBoard({ stops }: { stops: Stop[] }) {
         <SelectInput
           id="stop"
           name="stop"
-          label={t('Haltestelle in Herdecke')}
+          label={t('Haltestelle in Dortmund')}
           value={stopId}
           onChange={(e) => setStopId(e.target.value)}
           options={stops.map((s) => ({ value: s.id, label: s.name }))}

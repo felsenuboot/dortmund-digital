@@ -15,4 +15,4 @@ export async function fetchJson<T = unknown>(url: string, revalidateSeconds = 30
 }
 
 /** Town centre (from the active city config), used for geo-located queries. */
-export const HERDECKE = city.center;
+export const CITY_CENTER = city.center;

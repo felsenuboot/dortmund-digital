@@ -1,8 +1,8 @@
 /**
- * SessionNet client + parser for the Herdecke Ratsinformationssystem.
+ * SessionNet client + parser for the Dortmund Ratsinformationssystem.
  *
- * The Stadt Herdecke council portal runs Somacos SessionNet ("Bürgerinfo")
- * at https://sessionnet.owl-it.de/herdecke/bi/ and exposes NO OParl API,
+ * The Stadt Dortmund council portal runs Somacos SessionNet ("Bürgerinfo")
+ * at https://sessionnet.owl-it.de/dortmund/bi/ and exposes NO OParl API,
  * so we read the public HTML directly. Page map (verified June 2026):
  *
  *   si0040.asp?__cjahr=Y&__cmonat=M&__canz=1&__cselect=0  → month calendar

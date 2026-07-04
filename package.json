@@ -1,13 +1,13 @@
 {
-  "name": "herdecke-digital",
+  "name": "dortmund-digital",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Digital.Herdecke — an open civic dashboard for Herdecke (NRW): weather & DWD warnings, live VRR departures, Ruhr water level, waste calendar, schools & holidays, and city-council keyword alerts, all from public open data.",
+  "description": "Digital.Dortmund — an open civic dashboard for Dortmund (NRW): weather & DWD warnings, live VRR departures, air quality, schools & holidays, and city-council keyword alerts, all from public open data.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/felsenuboot/herdecke-digital.git"
+    "url": "https://github.com/felsenuboot/dortmund-digital.git"
   },
   "scripts": {
     "dev": "next dev",

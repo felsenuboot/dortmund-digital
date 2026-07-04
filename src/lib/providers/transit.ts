@@ -21,7 +21,7 @@ export interface TransitProvider {
 /** Adapter: VRR EFA (rapidJSON), implemented in src/lib/sources/transit.ts. */
 const efaProvider: TransitProvider = {
   defaultStop: efa.DEFAULT_STOP,
-  getStops: efa.getHerdeckeStops,
+  getStops: efa.getCityStops,
   getDepartures: efa.getDepartures,
 };
 

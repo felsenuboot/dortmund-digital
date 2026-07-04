@@ -30,7 +30,7 @@ export default async function Home() {
         <FlagStack />
         <h1>{city.name}</h1>
         <p className="lead">
-          {t('Wetter, Verkehr, Ruhr-Pegel, Müllabfuhr und der Stadtrat — das Wichtigste aus Herdecke auf einen Blick.')}
+          {t('Wetter, Verkehr, Schulen und der Stadtrat — das Wichtigste aus Dortmund auf einen Blick.')}
         </p>
       </section>
 
@@ -41,38 +41,50 @@ export default async function Home() {
       <section className="section">
         <DashboardGrid
           items={[
-            { id: 'wetter', node: <Suspense fallback={<CardSkeleton title={t('Wetter')} />}><WeatherCard /></Suspense> },
-            { id: 'muell', node: <AbfallCard /> },
-            { id: 'abfahrten', node: <DeparturesCard /> },
-            { id: 'pegel', node: <Suspense fallback={<CardSkeleton title={t('Ruhr-Pegel')} />}><PegelCard /></Suspense> },
-            { id: 'luft', node: <Suspense fallback={<CardSkeleton title={t('Luftqualität')} />}><AirCard /></Suspense> },
-            { id: 'schulferien', node: <Suspense fallback={<CardSkeleton title={t('Schulferien NRW')} />}><SchulferienCard /></Suspense> },
-            { id: 'rat', node: <Suspense fallback={<CardSkeleton title={t('Nächste Ratssitzung')} />}><NextMeetingCard /></Suspense> },
+            ...(city.sources.weather.enabled
+              ? [{ id: 'wetter', node: <Suspense fallback={<CardSkeleton title={t('Wetter')} />}><WeatherCard /></Suspense> }]
+              : []),
+            ...(city.sources.waste.enabled ? [{ id: 'muell', node: <AbfallCard /> }] : []),
+            ...(city.sources.transit.enabled ? [{ id: 'abfahrten', node: <DeparturesCard /> }] : []),
+            ...(city.sources.pegel.enabled
+              ? [{ id: 'pegel', node: <Suspense fallback={<CardSkeleton title={t('Ruhr-Pegel')} />}><PegelCard /></Suspense> }]
+              : []),
+            ...(city.sources.air.enabled
+              ? [{ id: 'luft', node: <Suspense fallback={<CardSkeleton title={t('Luftqualität')} />}><AirCard /></Suspense> }]
+              : []),
+            ...(city.sources.holidays.enabled
+              ? [{ id: 'schulferien', node: <Suspense fallback={<CardSkeleton title={t('Schulferien NRW')} />}><SchulferienCard /></Suspense> }]
+              : []),
+            ...(city.sources.council.enabled
+              ? [{ id: 'rat', node: <Suspense fallback={<CardSkeleton title={t('Nächste Ratssitzung')} />}><NextMeetingCard /></Suspense> }]
+              : []),
           ]}
         />
       </section>
 
-      <section className="section">
-        <div className="card" style={{ maxWidth: 640 }}>
-          <h2 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Icon name="mail" aria-hidden={true} style={{ backgroundColor: 'var(--kern-color-action-default)' }} />
-            {t('Stichwort-Alarm für den Stadtrat')}
-          </h2>
-          <p className="lead" style={{ fontSize: 15 }}>
-            {t(
-              'Lass dich per E-Mail benachrichtigen, sobald deine Themen — eine Straße, „Radweg", „Kita", der Hengsteysee — auf einer Tagesordnung des Herdecker Rats erscheinen.',
-            )}
-          </p>
-          {config.subscriptionsEnabled ? (
-            <SubscribeForm />
-          ) : (
-            <p className="hint">
-              {t('E-Mail-Benachrichtigungen werden bald freigeschaltet. Bis dahin findest du die Tagesordnungen unter')}{' '}
-              <a href="/sitzungen">{t('Sitzungen')}</a>.
+      {city.sources.council.enabled && (
+        <section className="section">
+          <div className="card" style={{ maxWidth: 640 }}>
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Icon name="mail" aria-hidden={true} style={{ backgroundColor: 'var(--kern-color-action-default)' }} />
+              {t('Stichwort-Alarm für den Stadtrat')}
+            </h2>
+            <p className="lead" style={{ fontSize: 15 }}>
+              {t(
+                'Lass dich per E-Mail benachrichtigen, sobald deine Themen — eine Straße, „Radweg", „Kita", der Phoenix-See — auf einer Tagesordnung des Dortmunder Rats erscheinen.',
+              )}
             </p>
-          )}
-        </div>
-      </section>
+            {config.subscriptionsEnabled ? (
+              <SubscribeForm />
+            ) : (
+              <p className="hint">
+                {t('E-Mail-Benachrichtigungen werden bald freigeschaltet. Bis dahin findest du die Tagesordnungen unter')}{' '}
+                <a href="/sitzungen">{t('Sitzungen')}</a>.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
     </>
   );
 }

@@ -30,7 +30,7 @@ export function renderConfirmEmail(sub: Subscription): { subject: string; html: 
   const kw = sub.keywords.join(', ');
   const subject = `Bitte bestätige deine Anmeldung bei ${wordmarkText}`;
   const body = `
-<p>Fast geschafft! Bestätige deine Anmeldung, dann benachrichtigen wir dich, sobald eines deiner Stichwörter auf einer Tagesordnung des Herdecker Rats erscheint.</p>
+<p>Fast geschafft! Bestätige deine Anmeldung, dann benachrichtigen wir dich, sobald eines deiner Stichwörter auf einer Tagesordnung des Dortmunder Rats erscheint.</p>
 <p><strong>Deine Stichwörter:</strong> ${esc(kw)}</p>
 <p><a href="${confirmUrl}" style="display:inline-block;background:#1f6feb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Anmeldung bestätigen</a></p>
 <p style="color:#888;font-size:12px">Falls du das nicht warst, ignoriere diese E-Mail einfach.</p>`;
@@ -51,8 +51,8 @@ export function renderAlertEmail(sub: Subscription, matches: AlertMatch[]): { su
   const n = matches.length;
   const subject =
     n === 1
-      ? '1 neues Thema auf einer Herdecker Tagesordnung'
-      : `${n} neue Themen auf Herdecker Tagesordnungen`;
+      ? '1 neues Thema auf einer Dortmunder Tagesordnung'
+      : `${n} neue Themen auf Dortmunder Tagesordnungen`;
 
   // Group matches by meeting.
   const byMeeting = new Map<number, { meeting: MeetingAgenda; items: AlertMatch[] }>();

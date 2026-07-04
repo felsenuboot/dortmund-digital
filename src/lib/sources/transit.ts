@@ -40,12 +40,13 @@ const FALLBACK_STOPS: Stop[] = city.sources.transit.fallbackStops;
 
 let stopCache: { at: number; stops: Stop[] } | null = null;
 
-/** All public-transport stops in Herdecke (coordinate search around the centre). */
-export async function getHerdeckeStops(): Promise<Stop[]> {
+/** All public-transport stops in the configured city (coordinate search around the centre). */
+export async function getCityStops(): Promise<Stop[]> {
   if (stopCache && Date.now() - stopCache.at < 24 * 60 * 60 * 1000) return stopCache.stops;
   try {
-    // Herdecke's stops reach ~7.2 km from the centre (e.g. Schanze, Ahlenberg),
-    // so search a 9 km radius and keep only stops whose locality is Herdecke.
+    // The search radius is tuned per city in `city.ts` (Dortmund: 14 km, which
+    // covers ~99% of Dortmund-parented stops without hitting the EFA request's
+    // max=900 result cap) — keep only stops whose locality matches the city.
     const url =
       `${EFA}/XML_COORD_REQUEST?outputFormat=rapidJSON&coord=${CENTER}:WGS84[DD.ddddd]` +
       `&coordOutputFormat=WGS84[DD.ddddd]&type_1=STOP&radius_1=${city.sources.transit.searchRadiusMeters}&max=900&inclFilter=1`;

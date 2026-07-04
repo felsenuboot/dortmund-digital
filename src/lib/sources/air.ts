@@ -1,5 +1,5 @@
 /**
- * Air quality from the UBA station "Herdecke" (DENW014, id 1069, ~2.2 km),
+ * Air quality from the UBA station "Dortmund-Eving" (DENW008, id 1063, ~2.7 km),
  * via the keyless Umweltbundesamt Air Data API. Best-effort: the computed
  * index lags by an hour or two, so this returns null when no value is ready.
  */

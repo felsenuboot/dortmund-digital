@@ -1,8 +1,32 @@
 import { contact, b64, emailFallback, phoneFallback } from '@/lib/site';
 import { Contact } from '../components/Contact';
 import { FlagStack } from '../components/FlagStack';
+import { city } from '@/config/city';
 
-export const metadata = { title: 'Datenschutz — Digital.Herdecke' };
+export const metadata = { title: 'Datenschutz — Digital.Dortmund' };
+
+// The processing described below must match what this deployment actually does,
+// so the content/provider lists derive from the enabled sources in the city config.
+const src = city.sources;
+const externalContents = [
+  src.weather.enabled && 'Wetter und Warnungen',
+  src.transit.enabled && 'ÖPNV-Abfahrten',
+  src.pegel.enabled && `${src.pegel.river}-Pegel`,
+  src.air.enabled && 'Luftqualität',
+  src.waste.enabled && 'Abfuhrtermine',
+  src.schools.enabled && 'Schulen und Ferien',
+  src.council.enabled && 'die Tagesordnungen des Stadtrats',
+].filter(Boolean) as string[];
+const externalProviders = [
+  src.weather.enabled && 'DWD/Bright Sky',
+  src.transit.enabled && 'VRR',
+  src.pegel.enabled && 'PegelOnline/WSV',
+  src.air.enabled && 'Umweltbundesamt',
+  src.waste.enabled && src.waste.links.provider,
+  src.schools.enabled && 'Schulministerium NRW',
+  src.holidays.enabled && 'OpenHolidays',
+  src.council.enabled && `Ratsinformationssystem der Stadt ${city.name}`,
+].filter(Boolean) as string[];
 
 export default function DatenschutzPage() {
   return (
@@ -30,8 +54,8 @@ export default function DatenschutzPage() {
       <p>
         <strong>Wie erfassen wir Ihre Daten?</strong>
         <br />
-        Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen (z. B. eine Adresse für den
-        Müll-Wecker oder Stichwörter für Benachrichtigungen). Andere Daten werden automatisch beim Besuch der
+        Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen (z. B. {src.waste.enabled ? 'eine Adresse für den Müll-Wecker oder ' : ''}Stichwörter
+        für Benachrichtigungen). Andere Daten werden automatisch beim Besuch der
         Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z. B. Internetbrowser,
         Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie
         diese Website betreten.
@@ -203,37 +227,39 @@ export default function DatenschutzPage() {
 
       <h3>Lokale Speicherung im Browser (localStorage)</h3>
       <p>
-        Damit Sie Einstellungen nicht erneut eingeben müssen, speichern wir Ihre zuletzt genutzte Adresse
-        (Müll-Wecker), Ihre Standard-Haltestelle (Abfahrten), die Reihenfolge der Kacheln und die gewählte Sprache
+        Damit Sie Einstellungen nicht erneut eingeben müssen, speichern wir {src.waste.enabled ? 'Ihre zuletzt genutzte Adresse (Müll-Wecker), ' : ''}Ihre
+        Standard-Haltestelle (Abfahrten), die Reihenfolge der Kacheln und die gewählte Sprache
         ausschließlich <strong>lokal in Ihrem Browser</strong> (localStorage). Diese Daten verlassen Ihr Gerät
         nicht und werden nicht an uns übertragen. Es handelt sich um eine unbedingt erforderliche, rein funktionale
         Speicherung (§ 25 Abs. 2 Nr. 2 TDDDG); ein Cookie-Banner ist hierfür nicht erforderlich. Sie können diese
         Daten jederzeit über die Einstellungen Ihres Browsers löschen.
       </p>
 
-      <h3>Standortermittlung (Geolocation)</h3>
-      <p>
-        Beim Müll-Wecker können Sie optional „Meinen Standort verwenden". Nur auf diese ausdrückliche Aktion hin
-        übermittelt Ihr Gerät einmalig Ihre Koordinaten an unseren Server. Wir verarbeiten diese ausschließlich, um
-        per Reverse-Geocoding Ihre Straße zu bestimmen, und <strong>speichern die Koordinaten nicht</strong>.
-        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch das Auslösen der Funktion
-        erteilen. Für das Reverse-Geocoding nutzen wir den Dienst <strong>Nominatim / OpenStreetMap</strong> (OpenStreetMap
-        Foundation, St John&apos;s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich);
-        dorthin werden ausschließlich die Koordinaten übermittelt, nicht Ihre IP-Adresse oder andere Daten.
-      </p>
+      {src.waste.enabled && (
+        <>
+          <h3>Standortermittlung (Geolocation)</h3>
+          <p>
+            Beim Müll-Wecker können Sie optional „Meinen Standort verwenden". Nur auf diese ausdrückliche Aktion hin
+            übermittelt Ihr Gerät einmalig Ihre Koordinaten an unseren Server. Wir verarbeiten diese ausschließlich, um
+            per Reverse-Geocoding Ihre Straße zu bestimmen, und <strong>speichern die Koordinaten nicht</strong>.
+            Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch das Auslösen der Funktion
+            erteilen. Für das Reverse-Geocoding nutzen wir den Dienst <strong>Nominatim / OpenStreetMap</strong> (OpenStreetMap
+            Foundation, St John&apos;s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich);
+            dorthin werden ausschließlich die Koordinaten übermittelt, nicht Ihre IP-Adresse oder andere Daten.
+          </p>
+        </>
+      )}
 
       <h3>Externe Datenquellen (serverseitig)</h3>
       <p>
-        Die angezeigten Inhalte (Wetter und Warnungen, ÖPNV-Abfahrten, Ruhr-Pegel, Luftqualität, Abfuhrtermine,
-        Schulen und Ferien sowie die Tagesordnungen des Stadtrats) werden von unserem Server bei den jeweiligen
-        öffentlichen Stellen abgerufen (u. a. DWD/Bright Sky, VRR, PegelOnline/WSV, Umweltbundesamt, AHE,
-        Schulministerium NRW, OpenHolidays, Ratsinformationssystem der Stadt Herdecke). <strong>Ihre IP-Adresse
+        Die angezeigten Inhalte ({externalContents.join(', ')}) werden von unserem Server bei den jeweiligen
+        öffentlichen Stellen abgerufen (u. a. {externalProviders.join(', ')}). <strong>Ihre IP-Adresse
         wird dabei nicht an diese Dritten übermittelt</strong>, da der Abruf serverseitig erfolgt.
       </p>
 
       <h3>E-Mail-Benachrichtigungen</h3>
       <p>
-        E-Mail-Benachrichtigungen (Stadtrat-Stichwortalarm, Müll-Wecker-Erinnerung) sind derzeit{' '}
+        E-Mail-Benachrichtigungen ({['Stadtrat-Stichwortalarm', src.waste.enabled && 'Müll-Wecker-Erinnerung'].filter(Boolean).join(', ')}) sind derzeit{' '}
         <strong>deaktiviert</strong>. Sobald sie aktiviert werden, verarbeiten wir die von Ihnen angegebene
         E-Mail-Adresse sowie die zugehörigen Angaben (Stichwörter bzw. Straße/Hausnummer) auf Grundlage Ihrer
         Einwilligung im Double-Opt-In-Verfahren (Art. 6 Abs. 1 lit. a DSGVO). Als Auftragsverarbeiter kämen dabei

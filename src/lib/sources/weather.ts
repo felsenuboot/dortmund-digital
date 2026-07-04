@@ -1,5 +1,5 @@
-/** Weather + official DWD warnings for Herdecke, via the keyless Bright Sky API. */
-import { fetchJson, HERDECKE } from './http';
+/** Weather + official DWD warnings for Dortmund, via the keyless Bright Sky API. */
+import { fetchJson, CITY_CENTER } from './http';
 
 export interface Weather {
   tempC: number;
@@ -58,7 +58,7 @@ interface BrightSkyCurrent {
 export async function getWeather(): Promise<Weather | null> {
   try {
     const d = await fetchJson<BrightSkyCurrent>(
-      `https://api.brightsky.dev/current_weather?lat=${HERDECKE.lat}&lon=${HERDECKE.lon}`,
+      `https://api.brightsky.dev/current_weather?lat=${CITY_CENTER.lat}&lon=${CITY_CENTER.lon}`,
       600,
     );
     const w = d.weather;
@@ -91,7 +91,7 @@ interface BrightSkyAlerts {
 export async function getWarnings(): Promise<Warning[]> {
   try {
     const d = await fetchJson<BrightSkyAlerts>(
-      `https://api.brightsky.dev/alerts?lat=${HERDECKE.lat}&lon=${HERDECKE.lon}`,
+      `https://api.brightsky.dev/alerts?lat=${CITY_CENTER.lat}&lon=${CITY_CENTER.lon}`,
       600,
     );
     return (d.alerts ?? []).map((a) => ({

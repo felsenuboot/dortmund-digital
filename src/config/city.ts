@@ -1,5 +1,5 @@
 /**
- * City configuration — the single place that makes this dashboard "Herdecke".
+ * City configuration — the single place that makes this dashboard "Dortmund".
  *
  * To run the framework for another city you (almost) only change this object:
  * identity & branding, geography, the federal state, and the per-source provider
@@ -16,7 +16,7 @@ export interface FlagStripes {
 export interface CityConfig {
   // ── Identity & branding ──
   slug: string;
-  /** Display name of the city, e.g. "Herdecke". */
+  /** Display name of the city, e.g. "Dortmund". */
   name: string;
   /** Wordmark, rendered as `${prefix}.${suffix}` with the dot accented. */
   wordmark: { prefix: string; suffix: string };
@@ -24,7 +24,7 @@ export interface CityConfig {
   domain: string;
   /** Source repository — shown in the footer and sent as a contact in User-Agents. */
   repoUrl: string;
-  /** Short app token for outbound User-Agent headers, e.g. "Digital.Herdecke/0.1". */
+  /** Short app token for outbound User-Agent headers, e.g. "Digital.Dortmund/0.1". */
   userAgent: string;
   /** Single letter for the generated favicon. */
   faviconLetter: string;
@@ -82,21 +82,27 @@ export interface CityConfig {
   seo?: { titleSuffix?: string; description?: string };
 }
 
-export const herdecke: CityConfig = {
-  slug: 'herdecke',
-  name: 'Herdecke',
-  wordmark: { prefix: 'Digital', suffix: 'Herdecke' },
-  domain: 'digital.herdecke',
-  repoUrl: 'https://github.com/felsenuboot/herdecke-digital',
-  userAgent: 'Digital.Herdecke/0.1',
-  faviconLetter: 'H',
+export const dortmund: CityConfig = {
+  slug: 'dortmund',
+  name: 'Dortmund',
+  wordmark: { prefix: 'Digital', suffix: 'Dortmund' },
+  domain: 'dortmund.felixschramm.eu',
+  repoUrl: 'https://github.com/felsenuboot/dortmund-digital',
+  userAgent: 'Digital.Dortmund/0.1',
+  faviconLetter: 'D',
 
-  center: { lat: 51.4006, lon: 7.4309 },
-  ags: '05954020',
-  postalCodes: ['58313'],
-  localityName: 'Herdecke',
+  // St. Reinoldi — the traditional centre of the Dortmund Altstadt.
+  center: { lat: 51.5144, lon: 7.4674 },
+  ags: '05913000',
+  postalCodes: [
+    '44135', '44137', '44139', '44141', '44143', '44145', '44147', '44149',
+    '44225', '44227', '44229', '44263', '44265', '44267', '44269', '44287',
+    '44289', '44309', '44319', '44328', '44329', '44339', '44357', '44359',
+    '44369', '44379', '44388',
+  ],
+  localityName: 'Dortmund',
   state: { code: 'DE-NW', name: 'Nordrhein-Westfalen', stripes: ['#009A44', '#FFFFFF', '#DA121A'] },
-  flag: { stripes: ['#DA121A', '#FFFFFF'] },
+  flag: { stripes: ['#D40000', '#FFFFFF'] },
 
   sources: {
     weather: { enabled: true },
@@ -104,46 +110,60 @@ export const herdecke: CityConfig = {
       enabled: true,
       kind: 'efa',
       efaBaseUrl: 'https://efa.vrr.de/vrr',
-      defaultStop: { id: 'de:05954:2269', name: 'Herdecke Bf' },
+      defaultStop: { id: 'de:05913:131', name: 'Dortmund Hbf' },
       fallbackStops: [
-        { id: 'de:05954:2269', name: 'Herdecke Bf' },
-        { id: 'de:05954:2268', name: 'Herdecke Rathaus' },
-        { id: 'de:05954:2253', name: 'Herdecke Mitte' },
+        { id: 'de:05913:131', name: 'Dortmund Hbf' },
+        { id: 'de:05913:526', name: 'Dortmund Stadtgarten' },
+        { id: 'de:05913:264', name: 'Dortmund Kampstraße' },
+        { id: 'de:05913:398', name: 'Dortmund Reinoldikirche' },
       ],
-      searchRadiusMeters: 9000,
+      // 14 km covers ~99% of Dortmund-parented stops while staying under the
+      // EFA request's max=900 result cap (885/900 at this radius; foreign
+      // localities past ~13 km are dropped by the localityName filter).
+      searchRadiusMeters: 14000,
     },
     pegel: {
-      enabled: true,
+      // OFF: Dortmund has no meaningful city river — the Emscher is not in
+      // PEGELONLINE, the Ruhr only touches the southern edge, and the nearest
+      // live Ruhr gauge (Hattingen, Ruhrverband) is 24.6 km away. Values kept
+      // in case a closer/relevant gauge ever appears.
+      enabled: false,
       gaugeUuid: 'c0594fb5-77ff-4287-9b8d-7ff326afe9ff',
       gaugeNumber: '2790010',
       station: 'Hattingen',
       river: 'Ruhr',
-      distanceKm: 18.7,
+      distanceKm: 24.6,
     },
-    air: { enabled: true, stationId: '1069' },
+    // UBA station Dortmund-Eving (DENW008, id 1063, Burgweg, ~2.7 km) — the
+    // urban-BACKGROUND station, more representative for a city-wide reading
+    // than the closer traffic station Brackeler Straße (DENW136, id 1180).
+    air: { enabled: true, stationId: '1063' },
     waste: {
-      enabled: true,
+      // Dortmund household waste is EDG (not AHE) — this codebase only ships an
+      // AHE adapter, so the feature is OFF until an EDG source exists. EDG does
+      // offer a per-address ICS/webcal export, so an adapter is feasible.
+      enabled: false,
       kind: 'ahe',
       links: {
-        provider: 'AHE GmbH (Ennepe-Ruhr)',
-        calendarUrl: 'https://www.herdecke.de/portal/seiten/abfuhrkalender-900000008-37460.html',
-        pdfUrl: 'https://www.ahe.de/downloads/abfallkalender/herdecke.pdf',
-        providerUrl: 'https://www.ahe.de/abfuhrtermine/herdecke/',
+        provider: 'EDG Entsorgung Dortmund GmbH',
+        calendarUrl: 'https://www.edg.de/abfallkalender',
+        pdfUrl: 'https://www.edg.de/abfallkalender-abonnieren',
+        providerUrl: 'https://www.edg.de/',
       },
     },
     schools: { enabled: true, kind: 'nrw' },
     holidays: { enabled: true },
-    council: { enabled: true, kind: 'sessionnet', baseUrl: 'https://sessionnet.owl-it.de/herdecke/bi' },
+    council: { enabled: true, kind: 'sessionnet', baseUrl: 'https://sessionnet.owl-it.de/dortmund/bi' },
   },
 };
 
 /** The active city. Later: select per deployment (env / `cities/<slug>.ts`). */
-export const city = herdecke;
+export const city = dortmund;
 
 /** User-Agent for outbound open-data requests, with a contact URL. */
 export const sourceUserAgent = `${city.userAgent} (open civic-tech; +${city.repoUrl})`;
 
-/** Plain wordmark text, e.g. "Digital.Herdecke" (the accented dot is markup). */
+/** Plain wordmark text, e.g. "Digital.Dortmund" (the accented dot is markup). */
 export const wordmarkText = `${city.wordmark.prefix}.${city.wordmark.suffix}`;
 
 const FEATURE_ORDER = ['weather', 'transit', 'pegel', 'air', 'waste', 'schools', 'council'] as const;

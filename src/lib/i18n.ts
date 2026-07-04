@@ -31,18 +31,20 @@ const en: Dict = {
   Datenschutz: 'Privacy',
   Impressum: 'Imprint',
   Hauptnavigation: 'Main navigation',
-  'Herdecke — Startseite': 'Herdecke — Home',
+  'Dortmund — Startseite': 'Dortmund — Home',
   'Dunkles Design einschalten': 'Switch to dark mode',
   'Helles Design einschalten': 'Switch to light mode',
   Teilen: 'Share',
   'Link kopiert ✓': 'Link copied ✓',
   'Sprache / Language / Мова': 'Sprache / Language / Мова',
-  'Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Herdecke.':
-    "An independent citizens' project — not an official site of the City of Herdecke.",
+  'Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Dortmund.':
+    "An independent citizens' project — not an official site of the City of Dortmund.",
   // home
-  'Wetter, Verkehr, Ruhr-Pegel, Müllabfuhr und der Stadtrat — das Wichtigste aus Herdecke auf einen Blick.':
-    'Weather, transit, the Ruhr water level, waste collection and the city council — the essentials of Herdecke at a glance.',
+  'Wetter, Verkehr, Schulen und der Stadtrat — das Wichtigste aus Dortmund auf einen Blick.':
+    'Weather, transit, schools and the city council — the essentials of Dortmund at a glance.',
   'Stichwort-Alarm für den Stadtrat': 'Keyword alerts for the city council',
+  'Lass dich per E-Mail benachrichtigen, sobald deine Themen — eine Straße, „Radweg", „Kita", der Phoenix-See — auf einer Tagesordnung des Dortmunder Rats erscheinen.':
+    'Get notified by email as soon as your topics — a street, "cycle path", "nursery", the Phoenix See — appear on an agenda of the Dortmund council.',
   'E-Mail-Benachrichtigungen werden bald freigeschaltet. Bis dahin findest du die Tagesordnungen unter':
     'Email notifications will be enabled soon. Until then you can find the agendas under',
   // dashboard
@@ -58,7 +60,7 @@ const en: Dict = {
   'Schulferien NRW': 'School holidays (NRW)',
   'Nächste Ratssitzung': 'Next council meeting',
   'Zurzeit nicht verfügbar.': 'Currently unavailable.',
-  'Station Herdecke': 'Herdecke station',
+  'Station Dortmund': 'Dortmund station',
   'Luftqualitätsindex (Umweltbundesamt)': 'Air quality index (Umweltbundesamt)',
   'Mehr beim WSV →': 'More at WSV →',
   'Wasserstand der Ruhr (Pegel Hattingen)': 'Ruhr water level (Hattingen gauge)',
@@ -91,7 +93,7 @@ const en: Dict = {
   // muell page
   'Wann wird in deiner Straße abgeholt? Gib deine Adresse ein und sieh die nächsten Termine für Restabfall, Bioabfall, Papier und Gelben Sack.':
     'When is your street collected? Enter your address to see the next dates for residual, organic, paper and yellow-bag waste.',
-  'Straße in Herdecke': 'Street in Herdecke',
+  'Straße in Dortmund': 'Street in Dortmund',
   'Nr.': 'No.',
   'Abfuhrtermine anzeigen': 'Show collection dates',
   'Suche…': 'Searching…',
@@ -100,21 +102,21 @@ const en: Dict = {
   'Meintest du:': 'Did you mean:',
   'Erinnerung aktivieren': 'Activate reminder',
   // abfahrten page
-  'Wähle deine Haltestelle in Herdecke und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.':
-    'Pick your stop in Herdecke and see the next bus and rail departures in real time. You can save a stop as the default for the homepage.',
-  'Haltestelle in Herdecke': 'Stop in Herdecke',
+  'Wähle deine Haltestelle in Dortmund und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.':
+    'Pick your stop in Dortmund and see the next bus and rail departures in real time. You can save a stop as the default for the homepage.',
+  'Haltestelle in Dortmund': 'Stop in Dortmund',
   'Als Standard für die Startseite': 'Set as homepage default',
   '✓ Als Standard gespeichert': '✓ Saved as default',
   // schulen page
   'Schulen & Ferien': 'Schools & holidays',
-  'Alle Schulen in Herdecke und die kommenden Schulferien in Nordrhein-Westfalen.':
-    'All schools in Herdecke and the upcoming school holidays in North Rhine-Westphalia.',
+  'Alle Schulen in Dortmund und die kommenden Schulferien in Nordrhein-Westfalen.':
+    'All schools in Dortmund and the upcoming school holidays in North Rhine-Westphalia.',
   'Nächste Schulferien (NRW)': 'Upcoming school holidays (NRW)',
-  'Schulen in Herdecke': 'Schools in Herdecke',
+  'Schulen in Dortmund': 'Schools in Dortmund',
   // sitzungen page
   'Kommende Ratssitzungen': 'Upcoming council meetings',
-  'Rat, Ausschüsse und Gremien der Stadt Herdecke. Tagesordnungen erscheinen meist wenige Tage vor der Sitzung.':
-    'Council, committees and bodies of the City of Herdecke. Agendas usually appear a few days before the meeting.',
+  'Rat, Ausschüsse und Gremien der Stadt Dortmund. Tagesordnungen erscheinen meist wenige Tage vor der Sitzung.':
+    'Council, committees and bodies of the City of Dortmund. Agendas usually appear a few days before the meeting.',
   'Zurzeit sind keine kommenden Sitzungen angekündigt.': 'No upcoming meetings announced at the moment.',
 };
 
@@ -128,18 +130,20 @@ const uk: Dict = {
   Datenschutz: 'Конфіденційність',
   Impressum: 'Імпресум',
   Hauptnavigation: 'Головна навігація',
-  'Herdecke — Startseite': 'Herdecke — Головна',
+  'Dortmund — Startseite': 'Дортмунд — Головна',
   'Dunkles Design einschalten': 'Увімкнути темну тему',
   'Helles Design einschalten': 'Увімкнути світлу тему',
   Teilen: 'Поділитися',
   'Link kopiert ✓': 'Посилання скопійовано ✓',
   'Sprache / Language / Мова': 'Sprache / Language / Мова',
-  'Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Herdecke.':
-    'Незалежний громадський проєкт — не є офіційним сайтом міста Гердекке.',
+  'Ein unabhängiges Bürger-Projekt. Keine offizielle Seite der Stadt Dortmund.':
+    'Незалежний громадський проєкт — не є офіційним сайтом міста Дортмунда.',
   // home
-  'Wetter, Verkehr, Ruhr-Pegel, Müllabfuhr und der Stadtrat — das Wichtigste aus Herdecke auf einen Blick.':
-    'Погода, транспорт, рівень води Рур, вивіз сміття та міська рада — найважливіше про Гердекке з одного погляду.',
+  'Wetter, Verkehr, Schulen und der Stadtrat — das Wichtigste aus Dortmund auf einen Blick.':
+    'Погода, транспорт, школи та міська рада — найважливіше про Дортмунд з одного погляду.',
   'Stichwort-Alarm für den Stadtrat': 'Сповіщення за ключовими словами про міськраду',
+  'Lass dich per E-Mail benachrichtigen, sobald deine Themen — eine Straße, „Radweg", „Kita", der Phoenix-See — auf einer Tagesordnung des Dortmunder Rats erscheinen.':
+    'Отримуй сповіщення електронною поштою, щойно твої теми — вулиця, «велодоріжка», «дитсадок», Фенікс-Зее — з’являться в порядку денному Дортмундської ради.',
   'E-Mail-Benachrichtigungen werden bald freigeschaltet. Bis dahin findest du die Tagesordnungen unter':
     'Сповіщення електронною поштою скоро з’являться. До того часу порядки денні доступні в розділі',
   // dashboard
@@ -155,7 +159,7 @@ const uk: Dict = {
   'Schulferien NRW': 'Шкільні канікули (NRW)',
   'Nächste Ratssitzung': 'Наступне засідання ради',
   'Zurzeit nicht verfügbar.': 'Наразі недоступно.',
-  'Station Herdecke': 'Станція Гердекке',
+  'Station Dortmund': 'Станція Дортмунд',
   'Luftqualitätsindex (Umweltbundesamt)': 'Індекс якості повітря (Umweltbundesamt)',
   'Mehr beim WSV →': 'Докладніше на WSV →',
   'Wasserstand der Ruhr (Pegel Hattingen)': 'Рівень води Рур (пост Гаттінген)',
@@ -188,7 +192,7 @@ const uk: Dict = {
   // muell page
   'Wann wird in deiner Straße abgeholt? Gib deine Adresse ein und sieh die nächsten Termine für Restabfall, Bioabfall, Papier und Gelben Sack.':
     'Коли вивозять сміття на вашій вулиці? Введіть адресу й перегляньте найближчі дати для залишкових, біо-, паперових відходів і жовтого мішка.',
-  'Straße in Herdecke': 'Вулиця в Гердекке',
+  'Straße in Dortmund': 'Вулиця в Дортмунді',
   'Nr.': '№',
   'Abfuhrtermine anzeigen': 'Показати дати вивозу',
   'Suche…': 'Пошук…',
@@ -197,21 +201,21 @@ const uk: Dict = {
   'Meintest du:': 'Можливо, ви мали на увазі:',
   'Erinnerung aktivieren': 'Увімкнути нагадування',
   // abfahrten page
-  'Wähle deine Haltestelle in Herdecke und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.':
-    'Оберіть свою зупинку в Гердекке й перегляньте найближчі відправлення автобусів і потягів у реальному часі. Зупинку можна зберегти як типову для головної сторінки.',
-  'Haltestelle in Herdecke': 'Зупинка в Гердекке',
+  'Wähle deine Haltestelle in Dortmund und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.':
+    'Оберіть свою зупинку в Дортмунді й перегляньте найближчі відправлення автобусів і потягів у реальному часі. Зупинку можна зберегти як типову для головної сторінки.',
+  'Haltestelle in Dortmund': 'Зупинка в Дортмунді',
   'Als Standard für die Startseite': 'Зробити типовою для головної',
   '✓ Als Standard gespeichert': '✓ Збережено як типову',
   // schulen page
   'Schulen & Ferien': 'Школи та канікули',
-  'Alle Schulen in Herdecke und die kommenden Schulferien in Nordrhein-Westfalen.':
-    'Усі школи в Гердекке та найближчі шкільні канікули в Північному Рейні-Вестфалії.',
+  'Alle Schulen in Dortmund und die kommenden Schulferien in Nordrhein-Westfalen.':
+    'Усі школи в Дортмунді та найближчі шкільні канікули в Північному Рейні-Вестфалії.',
   'Nächste Schulferien (NRW)': 'Найближчі шкільні канікули (NRW)',
-  'Schulen in Herdecke': 'Школи в Гердекке',
+  'Schulen in Dortmund': 'Школи в Дортмунді',
   // sitzungen page
   'Kommende Ratssitzungen': 'Майбутні засідання ради',
-  'Rat, Ausschüsse und Gremien der Stadt Herdecke. Tagesordnungen erscheinen meist wenige Tage vor der Sitzung.':
-    'Рада, комітети та органи міста Гердекке. Порядки денні зазвичай з’являються за кілька днів до засідання.',
+  'Rat, Ausschüsse und Gremien der Stadt Dortmund. Tagesordnungen erscheinen meist wenige Tage vor der Sitzung.':
+    'Рада, комітети та органи міста Дортмунда. Порядки денні зазвичай з’являються за кілька днів до засідання.',
   'Zurzeit sind keine kommenden Sitzungen angekündigt.': 'Наразі майбутніх засідань не оголошено.',
 };
 

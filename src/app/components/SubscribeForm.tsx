@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useT } from './i18n';
 import { TextInput, EmailInput, Button, Icon } from './kern';
 
-const SUGGESTIONS = ['Bahnhofstraße', 'Radweg', 'Kita', 'Hengsteysee', 'Klimaschutz'];
+const SUGGESTIONS = ['Bahnhofstraße', 'Radweg', 'Kita', 'Phoenix-See', 'Klimaschutz'];
 
 export function SubscribeForm() {
   const { t } = useT();
@@ -58,7 +58,7 @@ export function SubscribeForm() {
           name="keywords"
           label={t('Deine Stichwörter')}
           hintText={t('Mehrere mit Komma trennen. Groß-/Kleinschreibung und Umlaute sind egal.')}
-          placeholder={t('z. B. Bahnhofstraße, Radweg, Kita, Hengsteysee')}
+          placeholder={t('z. B. Bahnhofstraße, Radweg, Kita, Phoenix-See')}
           required
           value={keywords}
           onChange={(e) => setKeywords(e.target.value)}

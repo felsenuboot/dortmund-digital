@@ -11,6 +11,9 @@ export const dynamic = 'force-dynamic';
 const UA = sourceUserAgent;
 
 export async function GET(req: Request) {
+  if (!city.sources.waste.enabled) {
+    return NextResponse.json({ error: `Diese Funktion ist für ${city.name} nicht verfügbar.` }, { status: 404 });
+  }
   const url = new URL(req.url);
   const lat = Number(url.searchParams.get('lat'));
   const lon = Number(url.searchParams.get('lon'));

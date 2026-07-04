@@ -4,7 +4,7 @@ import { getT } from '@/lib/i18n-server';
 import { FlagStack } from '../components/FlagStack';
 
 export const revalidate = 86400;
-export const metadata = { title: 'Abfahrten — Digital.Herdecke' };
+export const metadata = { title: 'Abfahrten — Digital.Dortmund' };
 
 export default async function AbfahrtenPage() {
   const { t } = await getT();
@@ -16,7 +16,7 @@ export default async function AbfahrtenPage() {
         <h1 style={{ fontSize: 26 }}>{t('Abfahrten')}</h1>
         <p className="lead">
           {t(
-            'Wähle deine Haltestelle in Herdecke und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.',
+            'Wähle deine Haltestelle in Dortmund und sieh die nächsten Bus- und Bahnabfahrten in Echtzeit. Du kannst eine Haltestelle als Standard für die Startseite speichern.',
           )}
         </p>
       </section>

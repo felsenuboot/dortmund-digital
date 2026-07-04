@@ -1,4 +1,4 @@
-/** Live data cards for the "Digital.Herdecke" overview. All server components.
+/** Live data cards for the "Digital.Dortmund" overview. All server components.
  *  KERN components (KernLink, Icon, Badge) are rendered here with serializable
  *  props — they hydrate as client islands inside these server-rendered cards. */
 import Link from 'next/link';
@@ -127,13 +127,13 @@ export async function AirCard() {
   const a = await getAirQuality();
   if (!a) {
     return (
-      <Card title={t('Luftqualität')} sub={t('Station Herdecke')}>
+      <Card title={t('Luftqualität')} sub={t('Station Dortmund')}>
         <p className="muted">{t('Zurzeit nicht verfügbar.')}</p>
       </Card>
     );
   }
   return (
-    <Card title={t('Luftqualität')} sub={`${t('Station Herdecke')} · ${hm(a.when)}`}>
+    <Card title={t('Luftqualität')} sub={`${t('Station Dortmund')} · ${hm(a.when)}`}>
       <div className="metric">
         <span className={`aqi aqi-${a.index}`} />
         <span className="metric-value-sm">{a.label}</span>
