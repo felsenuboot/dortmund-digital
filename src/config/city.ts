@@ -13,6 +13,17 @@ export interface FlagStripes {
   stripes: string[];
 }
 
+export interface CityFlag extends FlagStripes {
+  /** How the city flag is drawn. 'stripes' (default) = equal horizontal civil
+   *  stripes. 'cross' = a centred cross on a field — for cities whose real flag
+   *  is a cross (e.g. Dortmund: red cross on white) rather than plain bands. */
+  design?: 'stripes' | 'cross';
+  /** For 'cross': the field (background) colour. Defaults to '#FFFFFF'. */
+  field?: string;
+  /** For 'cross': the cross colour. Defaults to `stripes[0]`. */
+  crossColor?: string;
+}
+
 export interface WasteLinks {
   provider: string;
   calendarUrl: string;
@@ -36,6 +47,9 @@ export interface CityConfig {
   userAgent: string;
   /** Single letter for the generated favicon. */
   faviconLetter: string;
+  /** Favicon square colours. Defaults to `{ bg: flag.stripes[0], fg: '#FFFFFF' }`.
+   *  Dortmund uses black-on-gold, echoing its coat of arms (black eagle / Or). */
+  favicon?: { bg: string; fg: string };
 
   // ── Geography ──
   /** Town centre, for geo-located queries (weather, air, transit search). */
@@ -48,8 +62,8 @@ export interface CityConfig {
   localityName: string;
   /** Federal state — scopes schools, holidays and the state flag. */
   state: { code: string; name: string } & FlagStripes;
-  /** City flag (civil colours). */
-  flag: FlagStripes;
+  /** City flag. */
+  flag: CityFlag;
 
   // ── Per-source provider parameters ──
   sources: {
@@ -99,6 +113,8 @@ export const dortmund: CityConfig = {
   repoUrl: 'https://github.com/felsenuboot/dortmund-digital',
   userAgent: 'Digital.Dortmund/0.1',
   faviconLetter: 'D',
+  // Black-on-gold echoes Dortmund's arms (black eagle on a golden field).
+  favicon: { bg: '#F4B400', fg: '#141414' },
 
   // St. Reinoldi — the traditional centre of the Dortmund Altstadt.
   center: { lat: 51.5144, lon: 7.4674 },
@@ -111,7 +127,10 @@ export const dortmund: CityConfig = {
   ],
   localityName: 'Dortmund',
   state: { code: 'DE-NW', name: 'Nordrhein-Westfalen', stripes: ['#009A44', '#FFFFFF', '#DA121A'] },
-  flag: { stripes: ['#D40000', '#FFFFFF'] },
+  // Dortmund's real flag is a red cross on white (not the red/white bicolour that
+  // would be indistinguishable from Herdecke). `stripes` stays as the civil
+  // colours (favicon fallback / generic uses); `design: 'cross'` drives FlagStack.
+  flag: { stripes: ['#D40000', '#FFFFFF'], design: 'cross', field: '#FFFFFF', crossColor: '#D40000' },
 
   sources: {
     weather: { enabled: true },
