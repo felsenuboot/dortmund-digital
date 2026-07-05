@@ -60,8 +60,9 @@ function CrossFlag({
   );
 }
 
-/** The city flag from config: a cross flag when `design: 'cross'`, else stripes. */
-function CityFlagSvg({ className, label }: { className?: string; label?: string }) {
+/** The city flag from config: a cross flag when `design: 'cross'`, else stripes.
+ *  Used both in the flag stack and as the header brand mark. */
+export function CityFlagSvg({ className, label }: { className?: string; label?: string }) {
   const f = city.flag;
   if (f.design === 'cross') {
     return (

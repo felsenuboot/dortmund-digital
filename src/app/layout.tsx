@@ -5,7 +5,7 @@ import './globals.css';
 import { ShareButton } from './components/ShareButton';
 import { I18nProvider } from './components/i18n';
 import { SiteNav } from './components/SiteNav';
-import { StripeFlag } from './components/FlagStack';
+import { CityFlagSvg } from './components/FlagStack';
 import { getT } from '@/lib/i18n-server';
 import { city, wordmarkText, metaTitleSuffix, metaDescription } from '@/config/city';
 
@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <header className="site-header">
             <div className="container">
               <Link href="/" className="brand" aria-label={t('Dortmund — Startseite')}>
-                <StripeFlag className="brand-flag" stripes={city.flag.stripes} />
+                <CityFlagSvg className="brand-flag" />
                 <span>
                   {city.wordmark.prefix}
                   <span className="brand-dot">.</span>
